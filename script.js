@@ -1,5 +1,5 @@
 (function () {
-    // Views this page offers (Configurable has Resume only)
+    // Views this page offers (from its tabs)
     const VIEWS = [...document.querySelectorAll("[data-view-tab]")].map((tab) => tab.dataset.viewTab);
     if (!VIEWS.length) VIEWS.push("resume");
     const STORE_KEY = "cover-fields";
