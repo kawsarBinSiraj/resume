@@ -15,7 +15,8 @@
 | | Amount |
 |---|---|
 | Company's Range | Market Competitive |
-| My Expectation (applied with) | _add amount_ |
+| My Current Salary | BDT 65,000 / month |
+| My Expectation (applied with) | BDT 80,000 / month |
 
 ## Job Description
 
