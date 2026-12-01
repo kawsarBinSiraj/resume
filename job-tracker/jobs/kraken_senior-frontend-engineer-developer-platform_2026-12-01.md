@@ -52,6 +52,6 @@ Payward is the parent company of Kraken, NinjaTrader, Breakout, xStocks, Payward
 ## Notes
 
 - Resume reframed from feature work to developer tooling: CI lint/test gates (API Ltd.), 45% load cut via bundle analysis (Getweb), legacy-to-ES6 migration (Unitor), published VS Code extensions and npm packages, daily coding-agent use plus MCP integrations.
-- Experience back to 6+ years with Unitor Tech restored (senior role, unlike the mid-level eGeneration version).
+- Experience set to 8+ years (dates show Feb 2017 onward) with Unitor Tech restored (senior role, unlike the mid-level eGeneration version).
 - Gaps not claimed on resume: monorepo/pnpm, Playwright or other browser E2E, GitLab CI, preview environments or progressive rollouts, production observability. Prepare honest answers, or add any that are true.
 - Configurable resume changes per job. Save the printed PDF for this application so the exact version is kept.
