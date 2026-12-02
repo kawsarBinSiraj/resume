@@ -53,6 +53,24 @@
         return [...node.childNodes].map(toText).join("");
     }
 
+    // Clone a letter paragraph, collapsing source indentation so it reads cleanly in a pre-wrap box.
+    function cleanParagraph(p) {
+        const copy = p.cloneNode(true);
+        copy.removeAttribute("class");
+        copy.style.margin = "0 0 1em";
+        const walker = document.createTreeWalker(copy, NodeFilter.SHOW_TEXT);
+        const texts = [];
+        while (walker.nextNode()) texts.push(walker.currentNode);
+        texts.forEach((t) => (t.textContent = t.textContent.replace(/\s+/g, " ")));
+        texts.forEach((t, i) => {
+            const prev = t.previousSibling || (i === 0 ? null : t.parentNode.previousSibling);
+            if (i === 0 || (prev && prev.nodeName === "BR")) t.textContent = t.textContent.replace(/^ /, "");
+            const next = t.nextSibling || t.parentNode.nextSibling;
+            if (i === texts.length - 1 || (next && next.nodeName === "BR")) t.textContent = t.textContent.replace(/ $/, "");
+        });
+        return copy;
+    }
+
     function renderPlainText() {
         const body = document.querySelector("[data-letter-source] [data-body]");
         const target = document.getElementById("plain-text");
@@ -66,7 +84,8 @@
                     .trim()
             )
             .join("\n\n");
-        target.textContent = text;
+        // Show the letter with its formatting (bold) kept; Copy Text still copies plain text.
+        target.replaceChildren(...[...body.children].map(cleanParagraph));
         const words = text.split(/\s+/).filter(Boolean).length;
         const count = document.querySelector("[data-text-count]");
         if (count) count.textContent = `${words} words · ${text.length} characters`;
@@ -124,6 +143,27 @@
         if (!ok) throw new Error("copy failed");
     }
 
+    // Copy as HTML + plain text so bold survives when pasted into Gmail / Outlook.
+    async function copyRich(el, text) {
+        if (navigator.clipboard && window.ClipboardItem && window.isSecureContext) {
+            await navigator.clipboard.write([
+                new ClipboardItem({
+                    "text/html": new Blob([el.innerHTML], { type: "text/html" }),
+                    "text/plain": new Blob([text], { type: "text/plain" }),
+                }),
+            ]);
+            return;
+        }
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        const ok = document.execCommand("copy");
+        selection.removeAllRanges();
+        if (!ok) throw new Error("copy failed");
+    }
+
     function flashCopied(button) {
         const label = button.querySelector("[data-copy-label]");
         label.textContent = "Copied!";
@@ -138,9 +178,11 @@
         }
         const button = event.target.closest("[data-copy-target]");
         if (!button) return;
-        const text = document.getElementById(button.dataset.copyTarget).innerText.replace(/\n{3,}/g, "\n\n").trim();
+        const source = document.getElementById(button.dataset.copyTarget);
+        const text = source.innerText.replace(/\n{3,}/g, "\n\n").trim();
         try {
-            await copyText(text);
+            if ("copyRich" in button.dataset) await copyRich(source, text);
+            else await copyText(text);
             flashCopied(button);
         } catch (e) {
             window.prompt("Copy this text:", text);
