@@ -11,7 +11,7 @@
 - **Job Link:** https://bdjobs.com/h/details/1562428
 - **Applied Via:** Bdjobs
 - **Resume Used:** Configurable (`../configurable/index.html`), tailored for this JD
-- **Interview Call:** Pending
+- **Interview Call:** Yes, called for interview
 
 ## Salary
 
@@ -68,3 +68,4 @@ Code quality, page speed and Core Web Vitals, responsive compatibility, design a
 - Which company each skill sits under is a placement choice, so check it matches what I actually did: e-commerce, App Router/ISR, RHF + Zod, PWA, structured data are under Riseup Labs; Playwright/Cypress and AWS CloudFront under API Ltd.; code splitting and lazy loading under Getweb. Be ready to name the actual e-commerce project and payment gateway in an interview.
 - QA Brains project removed to keep the resume on one page.
 - Configurable resume changes per job. Save the printed PDF for this application so the exact version is kept.
+- 13 Dec 2026: Called for interview.
