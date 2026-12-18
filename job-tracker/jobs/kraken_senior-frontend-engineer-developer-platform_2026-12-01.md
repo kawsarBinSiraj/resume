@@ -7,7 +7,7 @@
 - **Job Link:** _TBD_
 - **Applied Via:** _TBD_
 - **Resume Used:** Configurable (`../configurable/index.html`), tailored for this JD
-- **Interview Call:** Pending
+- **Interview Call:** No (rejected: no opportunity in my zone/region)
 
 ## Salary
 
@@ -50,6 +50,8 @@ Payward is the parent company of Kraken, NinjaTrader, Breakout, xStocks, Payward
 - Contributions to open-source frontend infrastructure or developer tools.
 
 ## Notes
+
+- Dec 2026: Kraken replied there is no opportunity for this role in my zone/region. Closed.
 
 - Resume reframed from feature work to developer tooling: CI lint/test gates (API Ltd.), 45% load cut via bundle analysis (Getweb), legacy-to-ES6 migration (Unitor), published VS Code extensions and npm packages, daily coding-agent use plus MCP integrations.
 - Experience set to 8+ years (dates show Feb 2017 onward) with Unitor Tech restored (senior role, unlike the mid-level eGeneration version).
