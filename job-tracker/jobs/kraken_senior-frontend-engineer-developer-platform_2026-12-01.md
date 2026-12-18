@@ -7,7 +7,7 @@
 - **Job Link:** _TBD_
 - **Applied Via:** _TBD_
 - **Resume Used:** Configurable (`../configurable/index.html`), tailored for this JD
-- **Interview Call:** No (rejected: no opportunity in my zone/region)
+- **Interview Call:** Rejected (no opportunity in my zone/region)
 
 ## Salary
 
