@@ -18,7 +18,7 @@
 | | Amount |
 |---|---|
 | Company's Range | Negotiable (yearly review, 2 festival bonuses) |
-| My Current Salary | BDT 65,000 / month |
+| My Current Salary | null |
 | My Expectation (applied with) | _TBD_ |
 
 ## Job Description
