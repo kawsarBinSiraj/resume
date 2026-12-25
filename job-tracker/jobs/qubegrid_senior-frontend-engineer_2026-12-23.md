@@ -11,7 +11,7 @@
 - **Deadline:** Not stated
 - **Job Link:** https://qubegrid.com/careers/job?r=senior-frontend-engineer
 - **Applied Via:** Email draft from the job page to careers@qubegrid.com. **Bounced 23 Dec 2026, not delivered yet**
-- **Resume Used:** Configurable (`../configurable/index.html`), tailored for this JD
+- **Resume Used:** Configurable, saved copy: `../configurable/qubegrid_2026-12-23.html`
 - **Interview Call:** Pending
 
 ## Salary
